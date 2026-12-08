@@ -352,7 +352,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   <div className="p-3 rounded-lg bg-[#020617] border border-[#C0C0C8]/15 flex items-center justify-between">
                     <div>
                       <div className="font-semibold text-[#E8E8ED]">Branch 1 - Worldwide</div>
-                      <div className="text-[#94A3B8]">Manager: Adaeze Okafor</div>
+                      <div className="text-[#94A3B8]">Manager: Sarah Mitchell</div>
                     </div>
                     <span className="font-mono-num font-bold text-[#00E5FF]">+26%</span>
                   </div>

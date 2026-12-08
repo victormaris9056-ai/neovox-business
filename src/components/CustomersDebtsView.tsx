@@ -182,7 +182,7 @@ export const CustomersDebtsView: React.FC<CustomersDebtsViewProps> = ({
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Amina Yusuf"
+              placeholder="Jessica Williams"
               className="w-full px-3 py-2 text-sm bg-[#020617] text-[#E8E8ED] border border-[#C0C0C8]/15 rounded-lg focus:outline-none focus:border-[#00E5FF]"
             />
           </div>
@@ -192,7 +192,7 @@ export const CustomersDebtsView: React.FC<CustomersDebtsViewProps> = ({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="amina@example.com"
+              placeholder="jessica@example.com"
               className="w-full px-3 py-2 text-sm bg-[#020617] text-[#E8E8ED] border border-[#C0C0C8]/15 rounded-lg focus:outline-none focus:border-[#00E5FF]"
             />
           </div>
