@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: #020617;
+    color: #E8E8ED;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean Navy + Mercury Metal Cards (No glow, no shadow) */
+.mercury-card {
+  background-color: #0F172A;
+  border: 1px solid rgba(192, 192, 200, 0.15);
+}
+
+.mercury-card-hover {
+  transition: border-color 150ms ease, transform 160ms ease;
+}
+
+.mercury-card-hover:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+}
+
+/* Clean Mercury CTA Button (No glow, no box-shadow, shine sweep + 2px hover lift only) */
+@keyframes btnShine {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  28%, 100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.mercury-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #E8E8ED;
+  color: #020617;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.mercury-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: btnShine 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.mercury-btn:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.mercury-btn:hover::after {
+  animation: none;
+  transform: translateX(220%) skewX(-18deg);
+  transition: transform 420ms ease;
+}
+
+.mercury-btn:active {
+  transform: translateY(0);
+}
+
+.mercury-outline-btn {
+  position: relative;
+  overflow: hidden;
+  background-color: #0F172A;
+  color: #E8E8ED;
+  border: 1px solid rgba(192, 192, 200, 0.25);
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.mercury-outline-btn:hover {
+  transform: translateY(-2px);
+  border-color: #00E5FF;
+  color: #00E5FF;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 160ms ease;
+}
+
+.mercury-btn:hover .btn-arrow,
+.mercury-outline-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Intro Animations (Max 2s, CSS-only, no glow) */
+@keyframes introFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-intro-logo {
+  animation: introFadeUp 350ms ease-out forwards;
+}
+
+.animate-intro-brand {
+  opacity: 0;
+  animation: introFadeUp 350ms ease-out 250ms forwards;
+}
+
+.animate-intro-tagline {
+  opacity: 0;
+  animation: introFadeUp 350ms ease-out 500ms forwards;
+}
+
+.animate-intro-exit {
+  animation: introFadeOut 280ms ease-out forwards;
+}
+
+/* #020617 backdrop behind loading images */
+.mercury-image-backdrop {
+  background-color: #020617;
+}
+
+/* Flat thin Neon accent line under images (no glow, no shadow) */
+.neon-line {
+  height: 2px;
+  background: linear-gradient(90deg, #2E5BFF 0%, #00E5FF 50%, #2E5BFF 100%);
+}
+
+@keyframes lightFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-light {
+  animation: lightFloat 6s ease-in-out infinite;
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-worldwide {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
